@@ -28,6 +28,7 @@
 		{ "name": "✅ status", "path": "presets/status" },
 		{ "name": "🌐 adc-network", "path": "presets/adc-network" },
 		{ "name": "🎮 games", "path": "presets/games" },
+		{ "name": "🤖 sumi", "path": "presets/sumi" },
 		{ "name": "💻 adc-drive-agent", "path": "desktop/adc-drive-agent" },
 	],
 	"settings": {

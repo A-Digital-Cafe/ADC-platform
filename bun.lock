@@ -229,6 +229,18 @@
       "name": "@adc-platform/adc-status",
       "version": "1.0.0",
     },
+    "presets/sumi/apps/adc-sumi": {
+      "name": "@adc-platform/adc-sumi",
+      "version": "1.0.0",
+    },
+    "presets/sumi/apps/adc-sumi-admin": {
+      "name": "@adc-platform/adc-sumi-admin",
+      "version": "1.0.0",
+    },
+    "presets/sumi/services/SumiService": {
+      "name": "@adc-platform/sumi-service",
+      "version": "1.0.0",
+    },
     "src/apps/public/00-adc-ui-library": {
       "name": "@adc-platform/adc-ui-library",
       "version": "1.0.0",
@@ -499,6 +511,10 @@
 
     "@adc-platform/adc-subscriptions": ["@adc-platform/adc-subscriptions@workspace:presets/adc-subscriptions/apps/adc-subscriptions"],
 
+    "@adc-platform/adc-sumi": ["@adc-platform/adc-sumi@workspace:presets/sumi/apps/adc-sumi"],
+
+    "@adc-platform/adc-sumi-admin": ["@adc-platform/adc-sumi-admin@workspace:presets/sumi/apps/adc-sumi-admin"],
+
     "@adc-platform/adc-ui-library": ["@adc-platform/adc-ui-library@workspace:src/apps/public/00-adc-ui-library"],
 
     "@adc-platform/cluster-gateway-service": ["@adc-platform/cluster-gateway-service@workspace:src/services/core/ClusterGatewayService"],
@@ -554,6 +570,8 @@
     "@adc-platform/s3-gateway-service": ["@adc-platform/s3-gateway-service@workspace:src/services/core/S3GatewayService"],
 
     "@adc-platform/seo-service": ["@adc-platform/seo-service@workspace:presets/SEO/services/SEOService"],
+
+    "@adc-platform/sumi-service": ["@adc-platform/sumi-service@workspace:presets/sumi/services/SumiService"],
 
     "@adc-platform/ui-federation-service": ["@adc-platform/ui-federation-service@workspace:src/services/core/UIFederationService"],
 
