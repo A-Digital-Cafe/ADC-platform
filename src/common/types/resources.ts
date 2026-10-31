@@ -141,7 +141,6 @@ const PLANS_SCOPES: ScopeDef[] = [
 const SUMI_SCOPES: ScopeDef[] = [
 	{ key: "chat", value: SumiScopes.CHAT },
 	{ key: "trusted", value: SumiScopes.TRUSTED },
-	{ key: "admin", value: SumiScopes.ADMIN },
 ];
 
 // Resource registry — only resources that have real endpoints

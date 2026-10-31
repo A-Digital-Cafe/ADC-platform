@@ -26,10 +26,9 @@ export enum SystemRole {
 	DISCORD_NITRO_BOOSTER = "Discord Nitro Booster",
 	DISCORD_PUBLISHER = "Discord Publisher",
 	DISCORD_REVIEWER = "Discord Reviewer",
-	// Sumi (preset `sumi`): roles globales que abren el chat y su panel de administración
+	// Sumi (preset `sumi`): roles globales que abren el chat. Su administración es del Admin global.
 	SUMI_USER = "Sumi User",
 	SUMI_TRUSTED = "Sumi Trusted",
-	SUMI_ADMIN = "Sumi Admin",
 }
 
 /**
@@ -184,12 +183,6 @@ export const PREDEFINED_ROLES: Array<BaseRole> = [
 		description: "Conversa con Sumi y lo que enseña cuenta como fuente confiable",
 		hierarchy: RoleHierarchy.MEMBER,
 		permissions: [{ resource: SUMI_RESOURCE_NAME, action: CRUDXAction.ALL, scope: SumiScopes.CHAT | SumiScopes.TRUSTED }],
-	},
-	{
-		name: SystemRole.SUMI_ADMIN,
-		description: "Administra Sumi: moderación, cuentas y aprendizaje global",
-		hierarchy: RoleHierarchy.MANAGER,
-		permissions: [{ resource: SUMI_RESOURCE_NAME, action: CRUDXAction.ALL, scope: SumiScopes.ALL }],
 	},
 ];
 

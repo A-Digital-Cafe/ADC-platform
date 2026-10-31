@@ -6,4 +6,4 @@
  * Los `config.json` (`uiModule.access.roles`) no pueden importar: al sumar un rol acá hay que
  * sumarlo también en `presets/sumi/apps/<app>/config.json`.
  */
-export const SUMI_APP_ROLES: readonly string[] = ["Admin", "Sumi User", "Sumi Trusted", "Sumi Admin"];
+export const SUMI_APP_ROLES: readonly string[] = ["Admin", "Sumi User", "Sumi Trusted"];

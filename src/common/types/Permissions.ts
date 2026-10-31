@@ -128,7 +128,6 @@ export const P = buildAllPermissions() as {
 	readonly SUMI: {
 		readonly CHAT: ScopePermissions<"sumi">;
 		readonly TRUSTED: ScopePermissions<"sumi">;
-		readonly ADMIN: ScopePermissions<"sumi">;
 	};
 };
 

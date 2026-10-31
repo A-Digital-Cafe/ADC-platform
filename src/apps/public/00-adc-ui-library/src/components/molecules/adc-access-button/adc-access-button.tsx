@@ -4,7 +4,6 @@ import { hasBitfieldPermission } from "@common/utils/perms.js";
 import { SecurityScopes } from "@common/types/security/permissions.js";
 import { PlanScopes } from "@common/types/plans/permissions.js";
 import { NetworkScopes } from "@common/types/network/permissions.js";
-import { SumiScopes } from "@common/types/sumi/permissions.js";
 import {
 	authMarkerFor,
 	broadcastAuthChange,
@@ -247,11 +246,9 @@ export class AdcAccessButton {
 		return getUrl(3054, "sumi-admin.adigitalcafe.com");
 	}
 
-	/** Moderación de Sumi: Admin global o el rol `Sumi Admin` (scope `admin` del recurso `sumi`, global-only). */
+	/** Administración de Sumi: sólo el Admin global (en contexto personal; `isAdmin` ya lo implica). */
 	private canAccessSumiAdmin(): boolean {
-		if (!this.user || this.user.orgId) return false;
-		if (this.user.isAdmin) return true;
-		return hasBitfieldPermission(this.user.perms, `sumi.${SumiScopes.ADMIN}.${ACTION_READ}`);
+		return !!this.user?.isAdmin && !this.user.orgId;
 	}
 
 	/**
