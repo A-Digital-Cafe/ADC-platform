@@ -64,7 +64,8 @@ async function main() {
 
 			clearTimeout(shutdownTimeout);
 			Logger.ok("Cierre completado exitosamente.");
-			process.exit(0);
+			// Quien pide un reinicio deja un código != 0, para que también `Restart=on-failure` lo levante.
+			process.exit(process.exitCode ?? 0);
 		} catch (error: any) {
 			Logger.error(`Error durante el cierre: ${error.message}`);
 			await killAllChildProcesses();
