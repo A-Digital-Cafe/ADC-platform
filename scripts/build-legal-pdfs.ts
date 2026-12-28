@@ -27,7 +27,7 @@ import { mkdir, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import { createElement, type FunctionComponent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { renderPdf } from "./lib/pdf-writer.mjs";
+import { renderPdf, type PdfBlock as Block } from "../src/common/utils/pdf-writer.ts";
 import { LEGAL_DOCUMENTS, type LegalDocument } from "../src/common/utils/legal-docs.ts";
 import { TermsPage } from "../presets/help/apps/help/src/pages/TermsPage.tsx";
 import { PrivacyPage } from "../presets/help/apps/help/src/pages/PrivacyPage.tsx";
@@ -42,11 +42,6 @@ const PAGES: Record<string, FunctionComponent> = {
 	cookies: CookiesPage as FunctionComponent,
 	dpa: DpaPage as FunctionComponent,
 };
-
-interface Block {
-	style: "heading" | "body" | "bullet" | "note" | "meta";
-	text: string;
-}
 
 const ENTITIES: Record<string, string> = {
 	amp: "&",

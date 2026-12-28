@@ -1,5 +1,5 @@
 /**
- * Escritor de PDF mínimo, sin dependencias, para los documentos legales versionados.
+ * Escritor de PDF mínimo, sin dependencias: documentos legales versionados y certificados de bug bounty.
  *
  * A mano y no con una librería porque el PDF de una versión publicada **no se regenera nunca** (un
  * archivo congelado que cambia deja de probar algo): la salida tiene que ser determinística y no
@@ -24,7 +24,7 @@ const MAX_COLS = Math.floor((PAGE_WIDTH - MARGIN * 2) / CHAR_WIDTH);
  * se degrada a un equivalente ASCII: un glifo faltante en un PDF sale como un cuadrito, y en un
  * documento legal eso es peor que una comilla recta.
  */
-const WINANSI = new Map([
+const WINANSI = new Map<string, number>([
 	["—", 0x97], // —
 	["–", 0x96], // –
 	["‘", 0x91],
@@ -47,8 +47,8 @@ const ASCII_FALLBACK = new Map([
 ]);
 
 /** Texto → bytes WinAnsi, con escape de los caracteres que rompen un literal de cadena PDF. */
-function encodeText(text) {
-	const bytes = [];
+export function encodeText(text: string): Buffer {
+	const bytes: number[] = [];
 	for (const ch of text) {
 		const mapped = ASCII_FALLBACK.get(ch);
 		if (mapped !== undefined) {
@@ -68,8 +68,8 @@ function encodeText(text) {
 }
 
 /** Corta un párrafo en líneas de a lo sumo `cols` columnas, respetando palabras. */
-export function wrap(text, cols) {
-	const out = [];
+function wrap(text: string, cols: number): string[] {
+	const out: string[] = [];
 	let line = "";
 	for (const word of text.split(/\s+/).filter(Boolean)) {
 		if (!line) {
@@ -91,14 +91,28 @@ export function wrap(text, cols) {
 	return out.length > 0 ? out : [""];
 }
 
-/**
- * Bloques → PDF. Cada bloque es `{ style, text }`:
- * `title` | `heading` | `body` | `bullet` | `note` | `meta`.
- */
-export function renderPdf({ title, subtitle, blocks, footer }) {
-	/** @type {{ text: string; bold: boolean; indent: number; gapBefore: number }[]} */
-	const lines = [];
-	const push = (text, { bold = false, indent = 0, gapBefore = 0 } = {}) => {
+export interface PdfBlock {
+	style: "heading" | "body" | "bullet" | "note" | "meta";
+	text: string;
+}
+
+interface Line {
+	text: string;
+	bold: boolean;
+	indent: number;
+	gapBefore: number;
+}
+
+interface PdfInput {
+	title: string;
+	subtitle?: string;
+	blocks: PdfBlock[];
+	footer: string;
+}
+
+export function renderPdf({ title, subtitle, blocks, footer }: PdfInput): Buffer {
+	const lines: Line[] = [];
+	const push = (text: string, { bold = false, indent = 0, gapBefore = 0 } = {}) => {
 		for (const [i, l] of wrap(text, MAX_COLS - indent).entries()) {
 			lines.push({ text: l, bold, indent, gapBefore: i === 0 ? gapBefore : 0 });
 		}
@@ -129,9 +143,8 @@ export function renderPdf({ title, subtitle, blocks, footer }) {
 
 	// Paginado: alto útil dividido por interlineado, dejando sitio al pie.
 	const usableHeight = PAGE_HEIGHT - MARGIN * 2 - LINE_HEIGHT * 2;
-	/** @type {(typeof lines)[]} */
-	const pages = [];
-	let current = [];
+	const pages: Line[][] = [];
+	let current: Line[] = [];
 	let used = 0;
 	for (const line of lines) {
 		const cost = LINE_HEIGHT * (1 + line.gapBefore);
@@ -148,10 +161,10 @@ export function renderPdf({ title, subtitle, blocks, footer }) {
 	return assemble(pages, footer);
 }
 
-function contentStream(pageLines, footer, pageNumber, pageCount) {
+function contentStream(pageLines: Line[], footer: string, pageNumber: number, pageCount: number): Buffer {
 	const parts = ["BT"];
 	let y = PAGE_HEIGHT - MARGIN;
-	let font = null;
+	let font: string | null = null;
 	for (const line of pageLines) {
 		y -= LINE_HEIGHT * (1 + line.gapBefore);
 		const want = line.bold ? "/F2" : "/F1";
@@ -170,19 +183,19 @@ function contentStream(pageLines, footer, pageNumber, pageCount) {
 	return Buffer.from(parts.join("\n"), "latin1");
 }
 
-function assemble(pages, footer) {
-	const objects = []; // 1-indexado por posición
-	const add = (body) => {
+function assemble(pages: Line[][], footer: string): Buffer {
+	const objects: Buffer[] = []; // 1-indexado por posición
+	const add = (body: Buffer) => {
 		objects.push(body);
 		return objects.length;
 	};
 
-	const catalogId = add(null); // 1, se rellena al final
-	const pagesId = add(null); // 2
+	const catalogId = add(Buffer.alloc(0)); // 1, se rellena al final
+	const pagesId = add(Buffer.alloc(0)); // 2
 	const fontRegular = add(Buffer.from("<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>", "latin1"));
 	const fontBold = add(Buffer.from("<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>", "latin1"));
 
-	const pageIds = [];
+	const pageIds: number[] = [];
 	for (const [i, pageLines] of pages.entries()) {
 		const stream = contentStream(pageLines, footer, i + 1, pages.length);
 		const streamId = add(Buffer.concat([Buffer.from(`<< /Length ${stream.length} >>\nstream\n`, "latin1"), stream, Buffer.from("\nendstream", "latin1")]));
@@ -202,9 +215,14 @@ function assemble(pages, footer) {
 		"latin1"
 	);
 
+	return serializePdf(objects);
+}
+
+/** Objetos numerados desde 1 → archivo con su xref. El objeto 1 tiene que ser el catálogo. */
+export function serializePdf(objects: Buffer[]): Buffer {
 	const chunks = [Buffer.from("%PDF-1.4\n", "latin1")];
 	let offset = chunks[0].length;
-	const offsets = [];
+	const offsets: number[] = [];
 	for (const [i, body] of objects.entries()) {
 		offsets.push(offset);
 		const chunk = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`, "latin1"), body, Buffer.from("\nendobj\n", "latin1")]);
@@ -216,7 +234,7 @@ function assemble(pages, footer) {
 	const xref = [`xref\n0 ${objects.length + 1}\n`, "0000000000 65535 f \n"];
 	for (const o of offsets) xref.push(`${String(o).padStart(10, "0")} 00000 n \n`);
 	chunks.push(Buffer.from(xref.join(""), "latin1"));
-	chunks.push(Buffer.from(`trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`, "latin1"));
+	chunks.push(Buffer.from(`trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`, "latin1"));
 
 	return Buffer.concat(chunks);
 }

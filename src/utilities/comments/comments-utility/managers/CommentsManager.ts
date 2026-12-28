@@ -355,10 +355,16 @@ export class CommentsManager {
 		return { items, nextCursor: hasMore ? String(slice.at(-1)?._id) : null };
 	}
 
-	async getThread(ctx: CommentPermissionContext, threadRootId: string, opts: ThreadOptions = {}): Promise<CommentsPage> {
+	/** `target` es obligatorio: el permiso se evalúa sobre él, así que el hilo tiene que pertenecerle. */
+	async getThread(
+		ctx: CommentPermissionContext,
+		target: { targetType: string; targetId: string },
+		threadRootId: string,
+		opts: ThreadOptions = {}
+	): Promise<CommentsPage> {
 		await this.#checkPermission("list", ctx);
 		const limit = clampLimit(opts.limit);
-		const filter: Record<string, unknown> = { threadRootId };
+		const filter: Record<string, unknown> = { targetType: target.targetType, targetId: target.targetId, threadRootId };
 		if (opts.cursor) filter._id = { $gt: opts.cursor };
 		const docs = await this.#model
 			.find(filter)

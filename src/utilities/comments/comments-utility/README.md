@@ -7,7 +7,7 @@ y los topes `maxThreadDepth` / `maxBlocksPerComment` / `editWindowMs`.
 
 ## API
 
-- `list(ctx, { targetType, targetId, parentId?, cursor?, limit? })` / `getThread(ctx, threadRootId, opts?)`
+- `list(ctx, { targetType, targetId, parentId?, cursor?, limit? })` / `getThread(ctx, { targetType, targetId }, threadRootId, opts?)`
 - `create(ctx, { targetType, targetId, parentId?, blocks, attachmentIds?, label?, meta? })` / `update(ctx, id, { blocks, attachmentIds? })` / `delete(ctx, id)`
 - `react(ctx, id, emoji)` / `unreact(ctx, id, emoji)` — `getById(ctx, id)` / `count(ctx, target)`
 - `saveDraft(ctx, key, payload)` / `getDraft(ctx, key)` / `deleteDraft(ctx, key)`

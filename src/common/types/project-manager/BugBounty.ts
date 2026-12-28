@@ -146,4 +146,6 @@ export interface BugBountyPublicEntry {
 	 * consentimiento distinto del crédito. Debe verificar contra `descriptionHash`.
 	 */
 	description?: string | null;
+	/** Hay certificado público descargable para esta entrada. */
+	hasCertificate?: boolean;
 }

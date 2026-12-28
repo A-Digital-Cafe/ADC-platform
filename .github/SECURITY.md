@@ -76,6 +76,12 @@ recursos disponibles, considerando tu preferencia (`plus` vs `pro`).
 Para recibir la recompensa necesitás una cuenta (el beneficio se aplica a tu
 usuario). El otorgamiento lo confirma un admin/Security Manager al resolver.
 
+### Certificado de agradecimiento
+
+Con el reporte resuelto y tu crédito aceptado podés pedir un certificado en PDF. Lo elegís
+**privado** (lo bajás vos con tu cuenta, o te lo mandamos) o **público** (además queda enlazado en el
+log; requiere haber consentido la divulgación). Revocar el crédito lo da de baja.
+
 ### Vigencia y reglas del programa
 
 - El programa es **voluntario**. Podemos modificarlo o discontinuarlo con aviso
@@ -192,6 +198,11 @@ increase them or agree on other benefits from the ticket, considering your
 | Low           | 1-10 days **pro**               |
 | Medium / High | 1 month **pro** · or 1-10 days **plus** |
 | Critical      | 3 months **pro** · or 1 month **plus**  |
+
+**Certificate of appreciation** — once your report is resolved and you accepted
+credit, you can request a PDF certificate, either **private** (you download it with your
+account, or we send it to you) or **public** (also linked from the log; requires your
+disclosure consent). Revoking credit withdraws it.
 
 **Programme terms** — the programme is voluntary and may be modified or
 discontinued with notice published on this page; **changes do not affect reports
