@@ -46,7 +46,7 @@ permissions:
 jobs:
   pr:
     if: ${{ github.event_name == 'pull_request_review' && github.event.review.state == 'approved' }}
-    uses: A-Digital-Cafe/adc-ci/.github/workflows/security-suite.yml@724d6c2f5cab142b95ff97b810e0c33d40cc9aa3 # main
+    uses: A-Digital-Cafe/adc-ci/.github/workflows/security-suite.yml@3fe2edb91b32addfc28207c8e5a24d7ecd373e6e # main
     with:
       mode: pr
 
@@ -55,7 +55,7 @@ jobs:
   # reusable omite el email.
   scheduled:
     if: ${{ github.event_name == 'schedule' }}
-    uses: A-Digital-Cafe/adc-ci/.github/workflows/security-suite.yml@724d6c2f5cab142b95ff97b810e0c33d40cc9aa3 # main
+    uses: A-Digital-Cafe/adc-ci/.github/workflows/security-suite.yml@3fe2edb91b32addfc28207c8e5a24d7ecd373e6e # main
     with:
       mode: weekly
       email: true
@@ -71,7 +71,7 @@ jobs:
   # por job solo lo que pide).
   manual:
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    uses: A-Digital-Cafe/adc-ci/.github/workflows/security-suite.yml@724d6c2f5cab142b95ff97b810e0c33d40cc9aa3 # main
+    uses: A-Digital-Cafe/adc-ci/.github/workflows/security-suite.yml@3fe2edb91b32addfc28207c8e5a24d7ecd373e6e # main
     with:
       mode: weekly
       only: ${{ inputs.only }}
